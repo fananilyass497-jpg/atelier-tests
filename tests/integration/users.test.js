@@ -13,6 +13,11 @@ afterAll(async () => {
 });
 
 describe('GET /users/:id', () => {
+  test("ne révèle pas l'en-tête technologique Express", async () => {
+    const res = await request(app).get('/users/1');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+
   test("retourne 200 et l'utilisateur existant", async () => {
     const res = await request(app).get('/users/1');
     expect(res.status).toBe(200);
