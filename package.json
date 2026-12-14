@@ -7,6 +7,7 @@
     "test": "jest",
     "start": "node src/server.js",
     "test:unit": "jest tests/unit --coverage",
+    "test:cov": "jest --runInBand --coverage",
     "test:int": "jest tests/integration --runInBand",
     "test:e2e": "playwright test"
   },
@@ -28,5 +29,9 @@
       "/node_modules/",
       "/e2e/"
     ]
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
