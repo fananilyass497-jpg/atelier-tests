@@ -1,11 +1,11 @@
 # --- étape 1 : dépendances de production uniquement
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev && rm -f /app/node_modules/.package-lock.json && npm cache clean --force
 
 # --- étape 2 : image finale minimale
-FROM node:22-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
